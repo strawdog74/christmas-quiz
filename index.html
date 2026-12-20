@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Quiz — Two Player Showdown</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="confetti-layer"></div>
+
+  <header>
+    <h1>🎄 Traditional Christmas in England 🎄</h1>
+    <p class="subtitle">Two-player quiz showdown</p>
+  </header>
+
+  <main>
+    <!-- Setup screen -->
+    <section id="screen-setup" class="card">
+      <h2>Who's playing?</h2>
+      <div class="player-inputs">
+        <label>
+          <span class="chip chip-p1">Player 1</span>
+          <input id="name-p1" type="text" maxlength="16" placeholder="e.g. Santa" autocomplete="off">
+        </label>
+        <label>
+          <span class="chip chip-p2">Player 2</span>
+          <input id="name-p2" type="text" maxlength="16" placeholder="e.g. Mrs Claus" autocomplete="off">
+        </label>
+      </div>
+      <label class="prize-label">
+        <span>🏆 Prize for the winner</span>
+        <input id="prize" type="text" maxlength="60" placeholder="e.g. picks the Christmas film" autocomplete="off">
+      </label>
+      <button id="btn-start" class="btn btn-big">Start the quiz! ❄️</button>
+      <p class="hint">Players take turns. 12 questions, one point each for a correct answer.</p>
+    </section>
+
+    <!-- Question screen -->
+    <section id="screen-question" class="card hidden">
+      <div class="hud">
+        <div class="score" id="score-p1">Player 1: 0</div>
+        <div class="turn-banner" id="turn-banner">Turn</div>
+        <div class="score" id="score-p2">Player 2: 0</div>
+      </div>
+      <p class="progress" id="progress">Question 1 / 12</p>
+      <h2 id="question-text">Question?</h2>
+      <div id="answers" class="answers"></div>
+    </section>
+
+    <!-- Result screen -->
+    <section id="screen-result" class="card hidden">
+      <h2 id="result-headline">🏆 Winner!</h2>
+      <div class="final-scores" id="final-scores"></div>
+      <div class="prize-box" id="prize-box"></div>
+      <button id="btn-again" class="btn btn-big">Play again 🔁</button>
+    </section>
+  </main>
+
+  <footer>Made with ❤️ and mince pies · <span class="repo">strawdog74/christmas-quiz</span></footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
